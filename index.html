@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Natasha Privé</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f6f1f1;
+padding:30px;
+}
+
+h1{
+text-align:center;
+font-size:40px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+button{
+padding:12px 20px;
+margin:5px;
+border:none;
+border-radius:8px;
+background:#d4a373;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Natasha Privé 💎</h1>
+
+<div class="card">
+
+<h2>Какое у тебя настроение?</h2>
+
+<button onclick="sendMood('Наташа счастлива 😊')">😊</button>
+
+<button onclick="sendMood('Наташа хочет внимания 🥰')">🥰</button>
+
+<button onclick="sendMood('Наташа хочет подарок 🎁')">🎁</button>
+
+<button onclick="sendMood('Наташа устала 😔')">😔</button>
+
+</div>
+
+<div class="card">
+
+<h2>Wishlist</h2>
+
+<input id="item" placeholder="Название вещи">
+
+<input id="link" placeholder="Ссылка">
+
+<button onclick="sendWish()">Добавить желание</button>
+
+</div>
+
+<div class="card">
+
+<h2>Желание</h2>
+
+<textarea id="dream" placeholder="Например: хочу ужин в ресторане"></textarea>
+
+<button onclick="sendDream()">Отправить желание</button>
+
+</div>
+
+<div class="card">
+
+<h2>Сообщение ему</h2>
+
+<textarea id="message" placeholder="Напиши сообщение"></textarea>
+
+<button onclick="sendMessageNatasha()">Отправить</button>
+
+</div>
+
+<div class="card">
+
+<h2>Намек на подарок</h2>
+
+<button onclick="sendHint()">Сделать намек 🎁</button>
+
+</div>
+
+<script>
+
+const TOKEN="123456:ABCDEFxxxxx"
+
+const CHAT_ID="7073287690"
+
+function sendTelegram(text){
+
+fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`,{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+chat_id:CHAT_ID,
+text:text
+})
+
+})
+
+}
+
+function sendMood(mood){
+
+sendTelegram(mood)
+
+}
+
+function sendWish(){
+
+let item=document.getElementById("item").value
+let link=document.getElementById("link").value
+
+sendTelegram("Наташа добавила в wishlist:\n"+item+"\n"+link)
+
+}
+
+function sendDream(){
+
+let dream=document.getElementById("dream").value
+
+sendTelegram("Желание Наташи:\n"+dream)
+
+}
+
+function sendMessageNatasha(){
+
+let message=document.getElementById("message").value
+
+sendTelegram("Сообщение от Наташи:\n"+message)
+
+}
+
+function sendHint(){
+
+sendTelegram("Наташа намекает на подарок 🎁")
+
+}
+
+</script>
+
+</body>
+</html>
